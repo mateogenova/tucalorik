@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tucalorik</title>
+  <link rel="icon" type="image/svg+xml" href="./iconos/favicon_tucalorik.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- HEADER GLOBAL -->
+  <header class="header">
+    <div class="header-izquierda"></div>
+
+    <button id="btnLogoHome" class="logo-btn" type="button" aria-label="Inicio Tucalorik">
+      <img src="./iconos/logo_tucalorik.svg" alt="Tucalorik" class="logo-img">
+    </button>
+
+    <div class="header-derecha">
+      <button id="btnLogout" class="btn-logout oculto" type="button">Cerrar sesión</button>
+      <button id="btnAvatarHeader" class="avatar-header-btn" type="button" aria-label="Mi perfil">
+        <span id="avatarHeaderContenido" class="avatar-circulo avatar-header-placeholder"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- VISTA LOGIN -->
+  <main id="vistaLogin" class="vista-auth">
+    <div class="auth-caja">
+      <div class="campo-grupo">
+        <label class="campo-label" for="loginEmail">Email</label>
+        <input id="loginEmail" class="input-beige" type="email" placeholder="ejemplo@email.com" autocomplete="email">
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="loginPassword">Contraseña</label>
+        <div class="input-password-wrap">
+          <input id="loginPassword" class="input-beige" type="password" placeholder="************" autocomplete="current-password">
+          <button id="btnToggleLoginPass" class="btn-ojo" type="button" aria-label="Mostrar u ocultar contraseña">
+            <img src="./iconos/icon_closedeye.svg" alt="">
+          </button>
+        </div>
+      </div>
+
+      <button id="btnLogin" class="btn-naranja btn-ancho" type="button">Iniciar sesión</button>
+      <p id="msgLogin" class="mensaje-estado"></p>
+
+      <p class="auth-pie">
+        ¿No tienes una cuenta?
+        <button id="btnIrARegistro" class="link-naranja" type="button">Registrate</button>
+      </p>
+    </div>
+  </main>
+
+  <!-- VISTA REGISTRO -->
+  <main id="vistaRegistro" class="vista-auth oculto">
+    <div class="auth-caja">
+      <div class="registro-avatar-wrap">
+        <button id="btnElegirFotoRegistro" class="avatar-registro-btn" type="button" aria-label="Elegir foto de perfil">
+          <span id="previewFotoRegistro" class="avatar-registro-preview"></span>
+        </button>
+        <input id="inputFotoRegistro" type="file" accept="image/*" class="oculto">
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="regUsername">Username</label>
+        <input id="regUsername" class="input-beige" type="text" placeholder="fulanito28" autocomplete="username">
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="regEmail">Email</label>
+        <input id="regEmail" class="input-beige" type="email" placeholder="ejemplo@email.com" autocomplete="email">
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="regPassword">Contraseña</label>
+        <div class="input-password-wrap">
+          <input id="regPassword" class="input-beige" type="password" placeholder="************" autocomplete="new-password">
+          <button id="btnToggleRegPass" class="btn-ojo" type="button" aria-label="Mostrar u ocultar contraseña">
+            <img src="./iconos/icon_closedeye.svg" alt="">
+          </button>
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="regRepetirPassword">Repetir contraseña</label>
+        <div class="input-password-wrap">
+          <input id="regRepetirPassword" class="input-beige" type="password" placeholder="************" autocomplete="new-password">
+          <button id="btnToggleRegRepPass" class="btn-ojo" type="button" aria-label="Mostrar u ocultar contraseña">
+            <img src="./iconos/icon_closedeye.svg" alt="">
+          </button>
+        </div>
+      </div>
+
+      <button id="btnRegistrar" class="btn-naranja btn-ancho" type="button">Crear cuenta</button>
+      <p id="msgRegistro" class="mensaje-estado"></p>
+
+      <p class="auth-pie">
+        ¿Ya tienes una cuenta?
+        <button id="btnIrALogin" class="link-naranja" type="button">Inicia sesión</button>
+      </p>
+    </div>
+  </main>
+
+  <!-- VISTA HOME / FEED -->
+  <main id="vistaHome" class="vista-principal oculto">
+    <!-- Barra semanal L M M J V S D -->
+    <section id="barraSemana" class="barra-semana" aria-label="Resumen semanal"></section>
+
+    <!-- Selector de fecha -->
+    <section class="selector-fecha-wrap">
+      <div class="selector-fecha">
+        <button id="btnDiaAnterior" class="btn-flecha-fecha" type="button" aria-label="Día anterior">&lt;</button>
+
+        <div class="fecha-centro-wrap">
+          <button id="btnAbrirCalendario" class="btn-fecha-centro" type="button">
+            <img src="./iconos/icon_calendar.svg" alt="">
+            <span id="textoFechaActual">Hoy</span>
+          </button>
+          <input id="inputCalendario" class="input-calendario-oculto" type="date" aria-label="Elegir fecha">
+        </div>
+
+        <button id="btnDiaSiguiente" class="btn-flecha-fecha" type="button" aria-label="Día siguiente">&gt;</button>
+      </div>
+    </section>
+
+    <!-- Card principal blanca -->
+    <section class="card-blanca card-home">
+      <!-- Dashboard de calorias y macros -->
+      <div class="dashboard-bloque">
+        <div class="dashboard-top">
+          <div>
+            <p class="dashboard-subtitulo">Calorías del día</p>
+            <div class="calorias-cifra-wrap">
+              <span id="caloriasConsumidas" class="calorias-actuales">0</span>
+              <span class="calorias-separador">/</span>
+              <span id="caloriasObjetivo" class="calorias-meta">2000 kcal</span>
+            </div>
+            <p id="caloriasRestantes" class="calorias-estado">Te faltan 2000 kcal para tu objetivo</p>
+          </div>
+          <button id="btnCambiarObjetivo" class="btn-amarillo" type="button">Cambiar objetivo</button>
+        </div>
+
+        <div class="barra-progreso-fondo barra-calorias">
+          <div id="barraCaloriasFill" class="barra-progreso-fill fill-calorias"></div>
+        </div>
+
+        <div class="macros-grid">
+          <div class="macro-tarjeta">
+            <div class="macro-header">
+              <span class="macro-nombre macro-carbos">Carbohidratos</span>
+              <span id="macroCarbosTexto" class="macro-valores">0g / 300g</span>
+            </div>
+            <div class="barra-progreso-fondo">
+              <div id="barraCarbosFill" class="barra-progreso-fill fill-carbos"></div>
+            </div>
+          </div>
+
+          <div class="macro-tarjeta">
+            <div class="macro-header">
+              <span class="macro-nombre macro-proteinas">Proteínas</span>
+              <span id="macroProteinasTexto" class="macro-valores">0g / 75g</span>
+            </div>
+            <div class="barra-progreso-fondo">
+              <div id="barraProteinasFill" class="barra-progreso-fill fill-proteinas"></div>
+            </div>
+          </div>
+
+          <div class="macro-tarjeta">
+            <div class="macro-header">
+              <span class="macro-nombre macro-grasas">Grasas</span>
+              <span id="macroGrasasTexto" class="macro-valores">0g / 56g</span>
+            </div>
+            <div class="barra-progreso-fondo">
+              <div id="barraGrasasFill" class="barra-progreso-fill fill-grasas"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divisor-suave">
+
+      <!-- Lista de alimentos consumidos -->
+      <div class="consumos-bloque">
+        <div class="consumos-header">
+          <h2 class="titulo-seccion">Alimentos consumidos</h2>
+          <span id="contadorConsumos" class="texto-contador">0 alimentos</span>
+        </div>
+
+        <p id="msgHome" class="mensaje-estado"></p>
+        <div id="listaConsumos" class="lista-alimentos"></div>
+
+        <button id="btnAbrirBuscarAlimento" class="btn-naranja btn-ancho btn-con-icono" type="button">
+          <img src="./iconos/icon_add.svg" alt="">
+          <span>Agregar alimento</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- VISTA MI PERFIL -->
+  <main id="vistaPerfil" class="vista-principal oculto">
+    <div class="perfil-cabecera-contenedor">
+      <button id="btnVolverDesdePerfil" class="btn-volver" type="button" aria-label="Volver al inicio">
+        <img src="./iconos/icon_backarrow.svg" alt="">
+      </button>
+
+      <div class="perfil-datos">
+        <div id="perfilAvatarGrande" class="avatar-grande"></div>
+
+        <div class="perfil-info-texto">
+          <div class="perfil-username-fila">
+            <h1 id="perfilUsernameTexto" class="perfil-username">Username</h1>
+            <button id="btnEditarUsername" class="btn-icono-suave" type="button" aria-label="Editar username">
+              <img src="./iconos/icon_edit.svg" alt="">
+            </button>
+          </div>
+
+          <div id="editorUsernameWrap" class="editor-username oculto">
+            <input id="inputNuevoUsername" class="input-gris input-chico" type="text" placeholder="Nuevo username">
+            <button id="btnGuardarUsername" class="btn-naranja btn-chico" type="button">Guardar</button>
+            <button id="btnCancelarUsername" class="btn-gris btn-chico" type="button">Cancelar</button>
+          </div>
+
+          <p id="perfilEmailTexto" class="perfil-email">ejemplo@email.com</p>
+
+          <button id="btnCambiarFoto" class="btn-amarillo btn-con-icono" type="button">
+            <img src="./iconos/icon_camera.svg" alt="">
+            <span>Cambiar foto</span>
+          </button>
+          <input id="inputFotoPerfil" type="file" accept="image/*" class="oculto">
+          <p id="msgPerfil" class="mensaje-estado"></p>
+        </div>
+      </div>
+    </div>
+
+    <section class="card-blanca card-perfil">
+      <h2 class="titulo-modal">Alimentos creados</h2>
+      <div id="listaMisAlimentos" class="lista-perfil-alimentos"></div>
+      <button id="btnCrearAlimentoDesdePerfil" class="btn-amarillo btn-ancho" type="button">Crear alimento</button>
+    </section>
+  </main>
+
+  <!-- VISTA PERFIL PUBLICO DE OTRO USUARIO -->
+  <main id="vistaPerfilPublico" class="vista-principal oculto">
+    <div class="perfil-cabecera-contenedor">
+      <button id="btnVolverDesdePublico" class="btn-volver" type="button" aria-label="Volver al inicio">
+        <img src="./iconos/icon_backarrow.svg" alt="">
+      </button>
+
+      <div class="perfil-datos">
+        <div id="publicoAvatarGrande" class="avatar-grande"></div>
+        <div class="perfil-info-texto">
+          <h1 id="publicoUsernameTexto" class="perfil-username">@usuario</h1>
+        </div>
+      </div>
+    </div>
+
+    <section class="card-blanca card-perfil">
+      <h2 class="titulo-modal">Alimentos públicos</h2>
+      <div id="listaAlimentosPublicos" class="lista-alimentos"></div>
+    </section>
+  </main>
+
+  <!-- MODAL: BUSQUEDA DE ALIMENTOS -->
+  <div id="modalBuscarAlimento" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="tituloModalAlimentos">
+    <div class="modal-card modal-alimentos">
+      <h2 id="tituloModalAlimentos" class="titulo-modal">Alimentos</h2>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="inputBuscarAlimento">Buscar</label>
+        <div class="input-buscar-wrap">
+          <input id="inputBuscarAlimento" class="input-gris" type="text" placeholder="ejemplo: Atún">
+          <span class="icono-filtro-decorativo" aria-hidden="true">
+            <img src="./iconos/icon_filter.svg" alt="">
+          </span>
+        </div>
+      </div>
+
+      <p id="textoResultadosBusqueda" class="subtitulo-resultados">Resultados de búsqueda (0)</p>
+      <p id="msgBuscarAlimento" class="mensaje-estado"></p>
+
+      <div id="listaResultadosAlimentos" class="lista-resultados-scroll"></div>
+
+      <div id="panelCantidadAgregar" class="panel-cantidad oculto">
+        <div class="panel-cantidad-cabecera">
+          <div>
+            <p id="agregarAlimentoTitulo" class="panel-cantidad-titulo"></p>
+            <p id="agregarAlimentoBase" class="panel-cantidad-base"></p>
+          </div>
+          <div class="modo-toggle" role="group" aria-label="Unidad de medida">
+            <button id="btnAgregarModoPorcion" class="btn-modo activo" type="button">Porciones</button>
+            <button id="btnAgregarModoGramos" class="btn-modo" type="button">Gramos (g)</button>
+          </div>
+        </div>
+
+        <div id="wrapSelectPorcion" class="campo-grupo-chico oculto">
+          <label class="label-chico" for="selectPorcionFatSecret">Medida de porción</label>
+          <select id="selectPorcionFatSecret" class="input-gris select-porcion"></select>
+        </div>
+
+        <div class="panel-cantidad-controles">
+          <div class="cantidad-input-wrap">
+            <input id="inputAgregarCantidad" class="input-gris input-cantidad" type="number" min="0.01" step="any" value="1">
+            <span id="unidadAgregarCantidad" class="unidad-sufijo">porciones</span>
+          </div>
+          <div id="previewAgregarMacros" class="preview-macros"></div>
+        </div>
+        <p id="notaRefAgregar" class="nota-referencia-gramos oculto"></p>
+      </div>
+
+      <div class="modal-acciones-verticales">
+        <button id="btnConfirmarAgregarAlimento" class="btn-naranja btn-ancho btn-con-icono" type="button" disabled>
+          <img src="./iconos/icon_add.svg" alt="">
+          <span>Agregar alimento</span>
+        </button>
+        <button id="btnIrACrearAlimento" class="btn-amarillo btn-ancho" type="button">Crear alimento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR CANTIDAD CONSUMIDA -->
+  <div id="modalEditarConsumo" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="tituloModalEditarConsumo">
+    <div class="modal-card modal-chico">
+      <h2 id="tituloModalEditarConsumo" class="titulo-modal">Editar cantidad</h2>
+
+      <div class="panel-cantidad">
+        <div class="panel-cantidad-cabecera">
+          <div>
+            <p id="editarConsumoTitulo" class="panel-cantidad-titulo"></p>
+            <p id="editarConsumoBase" class="panel-cantidad-base"></p>
+          </div>
+          <div class="modo-toggle" role="group" aria-label="Unidad de medida">
+            <button id="btnEditarModoPorcion" class="btn-modo activo" type="button">Porciones</button>
+            <button id="btnEditarModoGramos" class="btn-modo" type="button">Gramos (g)</button>
+          </div>
+        </div>
+
+        <div class="panel-cantidad-controles">
+          <div class="cantidad-input-wrap">
+            <input id="inputEditarCantidad" class="input-gris input-cantidad" type="number" min="0.01" step="any" value="1">
+            <span id="unidadEditarCantidad" class="unidad-sufijo">porciones</span>
+          </div>
+          <div id="previewEditarMacros" class="preview-macros"></div>
+        </div>
+        <p id="notaRefEditar" class="nota-referencia-gramos oculto"></p>
+      </div>
+
+      <p id="msgEditarConsumo" class="mensaje-estado"></p>
+
+      <div class="modal-acciones-verticales">
+        <button id="btnGuardarEditarConsumo" class="btn-naranja btn-ancho" type="button">Guardar cambios</button>
+        <button id="btnCancelarEditarConsumo" class="btn-gris btn-ancho" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREAR / EDITAR ALIMENTO -->
+  <div id="modalCrearAlimento" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="tituloModalCrearAlimento">
+    <div class="modal-card modal-chico">
+      <h2 id="tituloModalCrearAlimento" class="titulo-modal">Crear alimento</h2>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="alimentoNombre">Título del alimento</label>
+        <input id="alimentoNombre" class="input-gris" type="text" placeholder="ej: Lomitos de atún (al natural)">
+      </div>
+
+      <div class="fila-dos-columnas">
+        <div class="campo-grupo">
+          <label class="campo-label" for="alimentoPorcion">Porción</label>
+          <input id="alimentoPorcion" class="input-gris" type="text" placeholder="ej: 100g">
+        </div>
+        <div class="campo-grupo">
+          <label class="campo-label" for="alimentoCalorias">Calorías (kcal)</label>
+          <input id="alimentoCalorias" class="input-gris" type="number" min="0" placeholder="144">
+        </div>
+      </div>
+
+      <div class="fila-tres-columnas">
+        <div class="campo-grupo">
+          <label class="campo-label macro-carbos" for="alimentoCarbos">Carbos (g)</label>
+          <input id="alimentoCarbos" class="input-gris" type="number" min="0" step="0.1" placeholder="0">
+        </div>
+        <div class="campo-grupo">
+          <label class="campo-label macro-proteinas" for="alimentoProteinas">Proteínas (g)</label>
+          <input id="alimentoProteinas" class="input-gris" type="number" min="0" step="0.1" placeholder="25">
+        </div>
+        <div class="campo-grupo">
+          <label class="campo-label macro-grasas" for="alimentoGrasas">Grasas (g)</label>
+          <input id="alimentoGrasas" class="input-gris" type="number" min="0" step="0.1" placeholder="1">
+        </div>
+      </div>
+
+      <label class="checkbox-visibilidad">
+        <input id="alimentoPublico" type="checkbox" checked>
+        <span>Compartir públicamente para que otros usuarios puedan usarlo</span>
+      </label>
+
+      <p id="msgCrearAlimento" class="mensaje-estado"></p>
+
+      <div class="modal-acciones-verticales">
+        <button id="btnGuardarAlimento" class="btn-naranja btn-ancho" type="button">Guardar alimento</button>
+        <button id="btnCancelarCrearAlimento" class="btn-gris btn-ancho" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CAMBIAR OBJETIVO -->
+  <div id="modalCambiarObjetivo" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="tituloModalObjetivo">
+    <div class="modal-card modal-chico">
+      <h2 id="tituloModalObjetivo" class="titulo-modal">Cambiar objetivo</h2>
+      <p id="alcanceObjetivoTexto" class="texto-alcance-objetivo"></p>
+
+      <div class="campo-grupo">
+        <div class="objetivo-cal-header">
+          <label class="campo-label" for="inputObjetivoCalorias">Objetivo calórico diario (kcal)</label>
+          <button id="btnRestaurarOMS" class="link-naranja link-chico" type="button">Usar OMS (60/15/25)</button>
+        </div>
+        <input id="inputObjetivoCalorias" class="input-gris" type="number" min="1" placeholder="2000">
+      </div>
+
+      <p class="disclaimer-oms">
+        Distribución recomendada por la OMS: 60% carbohidratos (4 kcal/g), 15% proteínas (4 kcal/g) y 25% grasas (9 kcal/g). Podés ajustar los porcentajes libremente mientras sumen 100%.
+      </p>
+
+      <div class="sliders-macros">
+        <div class="slider-grupo">
+          <div class="slider-top">
+            <span class="macro-nombre macro-carbos">Carbohidratos</span>
+            <span id="infoSliderCarbos" class="slider-detalle">60% · 300g (1200 kcal)</span>
+          </div>
+          <input id="sliderCarbos" class="slider slider-carbos" type="range" min="0" max="100" value="60">
+        </div>
+
+        <div class="slider-grupo">
+          <div class="slider-top">
+            <span class="macro-nombre macro-proteinas">Proteínas</span>
+            <span id="infoSliderProteinas" class="slider-detalle">15% · 75g (300 kcal)</span>
+          </div>
+          <input id="sliderProteinas" class="slider slider-proteinas" type="range" min="0" max="100" value="15">
+        </div>
+
+        <div class="slider-grupo">
+          <div class="slider-top">
+            <span class="macro-nombre macro-grasas">Grasas</span>
+            <span id="infoSliderGrasas" class="slider-detalle">25% · 56g (500 kcal)</span>
+          </div>
+          <input id="sliderGrasas" class="slider slider-grasas" type="range" min="0" max="100" value="25">
+        </div>
+      </div>
+
+      <div id="estadoSumaMacros" class="estado-suma-macros estado-suma-ok">Total: 100%</div>
+      <p id="msgObjetivo" class="mensaje-estado"></p>
+
+      <div class="modal-acciones-verticales">
+        <button id="btnGuardarObjetivo" class="btn-naranja btn-ancho" type="button">Guardar objetivo</button>
+        <button id="btnCancelarObjetivo" class="btn-gris btn-ancho" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
