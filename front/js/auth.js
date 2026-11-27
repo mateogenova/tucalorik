@@ -1,5 +1,5 @@
 // Para publicar en Render (Clase 13), cambia esta linea por la URL de tu Web Service
-export const BASE_URL = "http://localhost:3000"
+export const BASE_URL = "https://tucalorik.onrender.com"
 
 const CLAVE_TOKEN = "tucalorik_token"
 const CLAVE_USUARIO = "tucalorik_usuario"
